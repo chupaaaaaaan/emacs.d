@@ -928,6 +928,7 @@ https://github.com/ema2159/centaur-tabs#my-personal-configuration"
 
                                     (agenda "" ((org-agenda-span 'day)
                                                 (org-agenda-overriding-header "Main Agenda: Daily Tasks and Schedules")
+                                                (org-scheduled-past-days 0)
                                                 (org-habit-show-habits nil)
                                                 (org-agenda-prefix-format " %i %-12:c%-12t% s [%4e] %-24b")))
 
@@ -949,8 +950,8 @@ https://github.com/ema2159/centaur-tabs#my-personal-configuration"
                                     (tags-todo "-INBOX-START-FINISH-PROJECT-BOOK/-DONE-CANCELED"
                                                ((org-agenda-overriding-header "Tasks")
                                                 (org-agenda-prefix-format " %i %-12:c %-48.48b")
-                                                (org-agenda-todo-ignore-scheduled 'all)
-                                                (org-agenda-sorting-strategy '(category-keep priority-down))))
+                                                (org-agenda-todo-ignore-scheduled 'future)
+                                                (org-agenda-sorting-strategy '(todo-state-down priority-down category-keep))))
 
                                     (tags (format "CLOSED>=\"<%s>\"|LAST_REPEAT>=\"<%s>\""
                                                   (chpn/org-agenda-today-timestamp-until chpn/today-cutoff-hour)
