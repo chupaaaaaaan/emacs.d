@@ -302,7 +302,7 @@
 
 (leaf browse-url
   :custom
-  (browse-url-generic-program . "wslview")
+  `(browse-url-generic-program . ,(or (getenv "BROWSER") "firefox"))
   (browse-url-browser-function . 'browse-url-generic))
 
 (leaf centaur-tabs :ensure t
