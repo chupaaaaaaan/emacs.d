@@ -876,11 +876,13 @@ https://github.com/ema2159/centaur-tabs#my-personal-configuration"
           org-entry-end-position
           org-entry-get
           org-entry-put
+          org-get-scheduled-time
           org-get-tags
           org-get-todo-state
           org-read-date
           org-save-all-org-buffers
           org-todo
+          org-today
           org-up-heading-safe
           org-update-statistics-cookies
           chpn/org-agenda-today-timestamp-until
@@ -950,7 +952,7 @@ https://github.com/ema2159/centaur-tabs#my-personal-configuration"
                                     (tags-todo "-INBOX-START-FINISH-PROJECT-BOOK/-DONE-CANCELED"
                                                ((org-agenda-overriding-header "Tasks")
                                                 (org-agenda-prefix-format " %i %-12:c %-48.48b")
-                                                (org-agenda-todo-ignore-scheduled 'future)
+                                                (org-agenda-skip-function '(chpn/org-agenda-skip-scheduled-from-today))
                                                 (org-agenda-sorting-strategy '(todo-state-down priority-down category-keep))))
 
                                     (tags (format "CLOSED>=\"<%s>\"|LAST_REPEAT>=\"<%s>\""
@@ -1136,6 +1138,12 @@ OFFSET は 0‒23 の整数を想定する。"
            (base-time    (if (< current-hour offset) (time-subtract now (days-to-time 1)) now))
            (fmt          (format "%%Y-%%m-%%d %02d:00" offset)))
       (format-time-string fmt base-time)))
+  (defun chpn/org-agenda-skip-scheduled-from-today ()
+    "Org の日付切り替え時刻を基準に、当日以降の予定をスキップする。"
+    (org-back-to-heading t)
+    (let ((scheduled (org-get-scheduled-time (point))))
+      (when (and scheduled (>= (time-to-days scheduled) (org-today)))
+        (org-entry-end-position))))
   (defun chpn/org-agenda-skip-if-prop (key value)
     "値がVALUEであるKEYプロパティを持つエントリの収集をスキップする。"
     (org-back-to-heading t)
