@@ -952,7 +952,9 @@ https://github.com/ema2159/centaur-tabs#my-personal-configuration"
                                     (tags-todo "-INBOX-START-FINISH-PROJECT-BOOK/-DONE-CANCELED"
                                                ((org-agenda-overriding-header "Tasks")
                                                 (org-agenda-prefix-format " %i %-12:c %-48.48b")
-                                                (org-agenda-skip-function '(chpn/org-agenda-skip-scheduled-from-today))
+                                                (org-agenda-skip-function
+                                                 '(or (chpn/org-agenda-skip-scheduled-from-today)
+                                                      (chpn/org-agenda-skip-if-prop "STYLE" "habit")))
                                                 (org-agenda-sorting-strategy '(todo-state-down priority-down category-keep))))
 
                                     (tags (format "CLOSED>=\"<%s>\"|LAST_REPEAT>=\"<%s>\""
